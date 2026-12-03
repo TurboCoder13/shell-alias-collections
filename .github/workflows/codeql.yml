@@ -29,8 +29,9 @@ jobs:
     with:
       languages: actions,python
       build-mode: none
-      egress-policy: audit # TEMP: lgtm-hq/lgtm-ci#1207
+      egress-policy: block
       egress-preset: github-tooling
     permissions:
       contents: read
+      actions: read
       security-events: write
