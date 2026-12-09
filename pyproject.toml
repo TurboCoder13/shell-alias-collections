@@ -5,7 +5,7 @@ description = "Curated shell alias collections for zsh and bash"
 requires-python = ">=3.11"
 
 [project.optional-dependencies]
-dev = ["lintro>=0.184.0"]
+dev = ["lintro>=0.184.0", "yamllint>=1.38.0"]
 
 [tool.lintro]
 # Lintro configuration for shell-alias-collections
