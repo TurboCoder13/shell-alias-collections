@@ -1,0 +1,11 @@
+# typos configuration. Alias names in collections/ are intentionally short and
+# are not English words, so these exact tokens are not misspellings.
+[default.extend-words]
+ba = "ba"
+bck = "bck"
+sortnr = "sortnr"
+gam = "gam"
+grup = "grup"
+goe = "goe"
+ags = "ags"
+yout = "yout"

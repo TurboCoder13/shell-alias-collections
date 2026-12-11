@@ -1,7 +1,7 @@
 # Shell Alias Collections
 
-A curated collection of shell aliases for zsh and bash, aggregated from
-multiple sources with proper attribution.
+A curated collection of shell aliases for zsh and bash, aggregated from multiple
+sources with proper attribution.
 
 ## Overview
 
@@ -23,8 +23,8 @@ Fetch the manifest to get all available collections:
 https://raw.githubusercontent.com/TurboCoder13/shell-alias-collections/main/manifest.json
 ```
 
-The manifest contains metadata for all collections. Fetch individual
-collections based on their `source.type`:
+The manifest contains metadata for all collections. Fetch individual collections
+based on their `source.type`:
 
 - `curated`: Fetch from `source.path` relative to this repo
 - `omz-plugin`: Fetch from Oh My Zsh plugin directory
@@ -83,8 +83,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on:
 
 ## Attribution
 
-This project aggregates and curates aliases from various sources.
-See [SOURCES.md](SOURCES.md) for detailed attribution.
+This project aggregates and curates aliases from various sources. See
+[SOURCES.md](SOURCES.md) for detailed attribution.
 
 ### Primary Inspirations
 
@@ -92,13 +92,15 @@ See [SOURCES.md](SOURCES.md) for detailed attribution.
 - [nixCraft][nixcraft] - Blog inspiration
 - [davidjguru][davidjguru] - Blog inspiration
 
-[nixcraft]: https://www.cyberciti.biz/tips/bash-aliases-mac-centos-linux-unix.html
-[davidjguru]: https://davidjguru.github.io/blog/linux-70-commands-aliases-for-everyday-life
+[nixcraft]:
+  https://www.cyberciti.biz/tips/bash-aliases-mac-centos-linux-unix.html
+[davidjguru]:
+  https://davidjguru.github.io/blog/linux-70-commands-aliases-for-everyday-life
 
 ## License
 
 MIT License - See [LICENSE](LICENSE)
 
 Curated content is original work inspired by (not copied from) the sources
-listed. Oh My Zsh plugins are fetched dynamically and subject to their own
-MIT license.
+listed. Oh My Zsh plugins are fetched dynamically and subject to their own MIT
+license.

@@ -1,7 +1,7 @@
 # Sources and Attribution
 
-This document provides detailed attribution for the sources that inspired
-and informed the alias collections in this repository.
+This document provides detailed attribution for the sources that inspired and
+informed the alias collections in this repository.
 
 ## Direct Sources
 
@@ -29,7 +29,8 @@ written independently but follow similar patterns and use cases.
 
 ### nixCraft (cyberciti.biz)
 
-- **URL**: <https://www.cyberciti.biz/tips/bash-aliases-mac-centos-linux-unix.html>
+- **URL**:
+  <https://www.cyberciti.biz/tips/bash-aliases-mac-centos-linux-unix.html>
 - **Type**: Blog/Tutorial
 - **Inspired collections**:
   - `safety` - Interactive flags for destructive commands
@@ -41,7 +42,8 @@ written independently but follow similar patterns and use cases.
 
 ### davidjguru
 
-- **URL**: <https://davidjguru.github.io/blog/linux-70-commands-aliases-for-everyday-life>
+- **URL**:
+  <https://davidjguru.github.io/blog/linux-70-commands-aliases-for-everyday-life>
 - **Type**: Blog/Tutorial
 - **Inspired collections**:
   - `file-operations` - Search and file management
@@ -100,10 +102,10 @@ Original curation inspired by:
 
 ## How We Credit Sources
 
-1. **Direct references**: When aliases are fetched from external sources
-   (like OMZ plugins), we link directly to the source
-2. **Inspirations**: When we write original aliases inspired by blog posts
-   or tutorials, we credit them as inspirations
+1. **Direct references**: When aliases are fetched from external sources (like
+   OMZ plugins), we link directly to the source
+2. **Inspirations**: When we write original aliases inspired by blog posts or
+   tutorials, we credit them as inspirations
 3. **Contributors**: Community members who submit PRs are credited in the
    collection's `attribution.contributors` array
 

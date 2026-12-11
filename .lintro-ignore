@@ -14,3 +14,6 @@ uv.lock
 bun.lockb
 package-lock.json
 yarn.lock
+
+# CI artifact written by scripts/ci/run-lintro.sh (contains tool output)
+lintro-output.txt

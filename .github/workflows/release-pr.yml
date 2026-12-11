@@ -30,11 +30,8 @@ jobs:
         with:
           egress-policy: audit # TEMP: lgtm-hq/lgtm-ci#1207
           allowed-endpoints: >
-            github.com:443
-            api.github.com:443
-            objects.githubusercontent.com:443
-            ghcr.io:443
-            pkg-containers.githubusercontent.com:443
+            github.com:443 api.github.com:443 objects.githubusercontent.com:443
+            ghcr.io:443 pkg-containers.githubusercontent.com:443
 
       - name: Checkout
         # yamllint disable-line rule:line-length
@@ -98,4 +95,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
         # yamllint disable-line rule:line-length
-        run: gh pr merge --auto --squash "${{ steps.cpr.outputs.pull-request-number }}" || true
+        run:
+          gh pr merge --auto --squash "${{ steps.cpr.outputs.pull-request-number
+          }}" || true
