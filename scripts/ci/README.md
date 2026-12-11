@@ -1,7 +1,7 @@
 # CI Scripts
 
-Shell scripts for GitHub Actions workflows. Keeping logic in scripts instead
-of inline YAML improves readability, testability, and maintainability.
+Shell scripts for GitHub Actions workflows. Keeping logic in scripts instead of
+inline YAML improves readability, testability, and maintainability.
 
 ## Scripts
 

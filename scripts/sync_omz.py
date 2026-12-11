@@ -323,6 +323,8 @@ def create_curated_json(
 ) -> dict[str, Any]:
     """Create a curated collection JSON structure."""
     today = datetime.now(tz=timezone.utc).strftime("%Y-%m-%d")
+    base_url = "https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins"
+    source_url = f"{base_url}/{plugin.plugin_id}"
 
     return {
         "id": plugin.plugin_id,
@@ -332,7 +334,7 @@ def create_curated_json(
         "syncedAt": today,
         "attribution": {
             "source": "Oh My Zsh",
-            "sourceUrl": (f"https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/{plugin.plugin_id}"),
+            "sourceUrl": source_url,
             "license": "MIT",
             "omzCommit": omz_commit,
         },
@@ -364,6 +366,7 @@ def get_omz_latest_commit() -> str | None:
         request = urllib.request.Request(url, headers=headers)
         # URL is hardcoded to trusted GitHub API, not user-controlled
         # nosec B310
+        # pylint: disable-next=line-too-long  # nosemgrep rule id cannot be wrapped
         # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
         with urllib.request.urlopen(request, timeout=10) as response:  # noqa: S310 - same as above
             content: bytes = response.read()

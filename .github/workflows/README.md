@@ -22,7 +22,7 @@ for other workflows, check runs and commit statuses on the same head. It fails
 closed on drafts, empty check sets, API failures and failed/cancelled checks;
 upstream accepts successful, skipped and neutral conclusions.
 
-The caller pins lgtm-ci v0.79.2 and inherits its block-mode egress policy. This
+The caller pins lgtm-ci v0.120.0 and inherits its block-mode egress policy. This
 version includes the harden-runner DNS fix; no audit override or ignored checks
 are added. A merge queue still needs other validation workflows to support
 `merge_group`; the gate will not manufacture validation for an empty queue head.

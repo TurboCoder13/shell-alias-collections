@@ -1,7 +1,7 @@
 # Contributing to Shell Alias Collections
 
-Thank you for your interest in contributing! This document explains how to
-add new collections, improve existing ones, or suggest external sources.
+Thank you for your interest in contributing! This document explains how to add
+new collections, improve existing ones, or suggest external sources.
 
 ## Types of Contributions
 
@@ -54,7 +54,8 @@ Then add an entry to `manifest.json`:
 
 If you'd like an Oh My Zsh plugin included in the manifest:
 
-1. Verify the plugin exists at `https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/PLUGIN_NAME`
+1. Verify the plugin exists at
+   `https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/PLUGIN_NAME`
 2. Verify it contains alias definitions
 3. Open an issue or PR adding the entry to `manifest.json`:
 

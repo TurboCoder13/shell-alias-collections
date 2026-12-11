@@ -22,8 +22,7 @@ jobs:
         with:
           egress-policy: audit # TEMP: lgtm-hq/lgtm-ci#1207
           allowed-endpoints: >
-            github.com:443
-            api.github.com:443
+            github.com:443 api.github.com:443
 
       - name: Apply labels based on changed files
         uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0
