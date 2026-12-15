@@ -72,7 +72,7 @@ output "bump_needed=true"
 "$SCRIPT_DIR/update-manifest-version.sh" "$NEXT_VERSION"
 
 # Format code to ensure consistency (uses Docker lintro image)
-LINTRO_IMAGE="ghcr.io/lgtm-hq/py-lintro:0.184.2@sha256:02ca559308ac64c1c57dda9ab19e0256650440b37e208730f5175db516861e80"
+LINTRO_IMAGE="ghcr.io/lgtm-hq/py-lintro:0.189.0@sha256:1d27b330367ba6c8e4405726a0b852383fddcefad90b56b77ca57a760ec373f6"
 echo "Running lintro format to ensure code consistency..."
 if ! docker run --rm -v "$PWD:/code" -w /code "$LINTRO_IMAGE" lintro format .; then
 	echo "Warning: lintro format failed (exit code $?), continuing anyway"
