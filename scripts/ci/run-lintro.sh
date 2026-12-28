@@ -26,7 +26,7 @@ EOF
 fi
 
 OUTPUT_FILE="lintro-output.txt"
-LINTRO_IMAGE="ghcr.io/lgtm-hq/py-lintro:0.189.0@sha256:1d27b330367ba6c8e4405726a0b852383fddcefad90b56b77ca57a760ec373f6"
+LINTRO_IMAGE="ghcr.io/lgtm-hq/py-lintro:0.195.0@sha256:d3f7bf015a08204b20a78984e50c4781bab7668fa3bfcdb60f897d4fd9169fa9"
 
 echo "Running lintro check in Docker..."
 
