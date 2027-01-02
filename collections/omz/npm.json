@@ -8,7 +8,13 @@
     "source": "Oh My Zsh",
     "sourceUrl": "https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/npm",
     "license": "MIT",
-    "omzCommit": "e076690"
+    "omzCommit": "e076690",
+    "inspirations": [
+      {
+        "name": "Oh My Zsh",
+        "url": "https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/npm"
+      }
+    ]
   },
   "aliases": [
     {

@@ -6,15 +6,11 @@
     "rails": "rubyonrails",
     "postgres": "postgresql",
     "psql": "postgresql",
-    "aws": "amazonaws",
-    "amazon web services": "amazonaws",
     "k8s": "kubernetes",
     "kubectl": "kubernetes",
     "gh": "githubactions",
     "gh actions": "githubactions",
     "github actions": "githubactions",
-    "vscode": "visualstudiocode",
-    "vs code": "visualstudiocode",
     "osx": "macos",
     "mac os": "macos",
     "nodejs": "nodedotjs",
@@ -30,7 +26,6 @@
     "java": "openjdk",
     "c++": "cplusplus",
     "cpp": "cplusplus",
-    "c#": "csharp",
     "f#": "fsharp",
     "gcp": "googlecloud",
     "google cloud": "googlecloud",
@@ -47,7 +42,8 @@
       "source": {
         "type": "curated",
         "path": "collections/curated/git-essentials.json"
-      }
+      },
+      "aliasCount": 30
     },
     {
       "id": "navigation",
@@ -59,7 +55,8 @@
       "source": {
         "type": "curated",
         "path": "collections/curated/navigation.json"
-      }
+      },
+      "aliasCount": 13
     },
     {
       "id": "safety",
@@ -71,7 +68,8 @@
       "source": {
         "type": "curated",
         "path": "collections/curated/safety.json"
-      }
+      },
+      "aliasCount": 7
     },
     {
       "id": "file-operations",
@@ -83,7 +81,8 @@
       "source": {
         "type": "curated",
         "path": "collections/curated/file-operations.json"
-      }
+      },
+      "aliasCount": 16
     },
     {
       "id": "system-admin",
@@ -95,7 +94,8 @@
       "source": {
         "type": "curated",
         "path": "collections/curated/system-admin.json"
-      }
+      },
+      "aliasCount": 20
     },
     {
       "id": "network",
@@ -107,7 +107,8 @@
       "source": {
         "type": "curated",
         "path": "collections/curated/network.json"
-      }
+      },
+      "aliasCount": 12
     },
     {
       "id": "git",
@@ -119,7 +120,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/git.json"
-      }
+      },
+      "aliasCount": 190
     },
     {
       "id": "npm",
@@ -131,7 +133,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/npm.json"
-      }
+      },
+      "aliasCount": 19
     },
     {
       "id": "yarn",
@@ -143,7 +146,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/yarn.json"
-      }
+      },
+      "aliasCount": 38
     },
     {
       "id": "python",
@@ -155,7 +159,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/python.json"
-      }
+      },
+      "aliasCount": 3
     },
     {
       "id": "pip",
@@ -167,7 +172,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/pip.json"
-      }
+      },
+      "aliasCount": 8
     },
     {
       "id": "golang",
@@ -179,7 +185,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/golang.json"
-      }
+      },
+      "aliasCount": 26
     },
     {
       "id": "rails",
@@ -191,7 +198,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/rails.json"
-      }
+      },
+      "aliasCount": 72
     },
     {
       "id": "bundler",
@@ -203,7 +211,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/bundler.json"
-      }
+      },
+      "aliasCount": 10
     },
     {
       "id": "docker",
@@ -215,7 +224,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/docker.json"
-      }
+      },
+      "aliasCount": 36
     },
     {
       "id": "docker-compose",
@@ -227,7 +237,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/docker-compose.json"
-      }
+      },
+      "aliasCount": 19
     },
     {
       "id": "kubectl",
@@ -239,7 +250,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/kubectl.json"
-      }
+      },
+      "aliasCount": 115
     },
     {
       "id": "terraform",
@@ -251,7 +263,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/terraform.json"
-      }
+      },
+      "aliasCount": 21
     },
     {
       "id": "brew",
@@ -263,7 +276,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/brew.json"
-      }
+      },
+      "aliasCount": 36
     },
     {
       "id": "macos",
@@ -275,7 +289,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/macos.json"
-      }
+      },
+      "aliasCount": 2
     },
     {
       "id": "systemd",
@@ -287,7 +302,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/systemd.json"
-      }
+      },
+      "aliasCount": 24
     },
     {
       "id": "ubuntu",
@@ -299,7 +315,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/ubuntu.json"
-      }
+      },
+      "aliasCount": 25
     },
     {
       "id": "common-aliases",
@@ -311,7 +328,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/common-aliases.json"
-      }
+      },
+      "aliasCount": 32
     },
     {
       "id": "rsync",
@@ -323,7 +341,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/rsync.json"
-      }
+      },
+      "aliasCount": 4
     },
     {
       "id": "tmux",
@@ -335,7 +354,8 @@
       "source": {
         "type": "curated",
         "path": "collections/omz/tmux.json"
-      }
+      },
+      "aliasCount": 3
     }
   ],
   "categories": [

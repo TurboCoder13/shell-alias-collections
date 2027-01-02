@@ -9,8 +9,9 @@ informed the alias collections in this repository.
 
 - **Repository**: <https://github.com/ohmyzsh/ohmyzsh>
 - **License**: MIT
-- **Usage**: OMZ plugin aliases are fetched dynamically from the official
-  repository
+- **Usage**: OMZ plugin aliases are synced from the official repository into
+  versioned JSON snapshots under `collections/omz/` (each file records the
+  upstream commit SHA and MIT license)
 - **Plugins referenced**: git, npm, yarn, python, pip, golang, rust, rails,
   bundler, docker, docker-compose, kubectl, terraform, aws, gcloud, heroku,
   brew, macos, systemd, ubuntu, common-aliases, rsync, tmux, screen
@@ -112,7 +113,8 @@ Original curation inspired by:
 ## Licensing Notes
 
 - **Curated collections**: MIT licensed, original work
-- **OMZ plugins**: MIT licensed, fetched dynamically
+- **OMZ plugins**: MIT licensed, stored as versioned snapshots in
+  `collections/omz/` with upstream commit attribution
 - **External sources**: Check individual repository licenses
 
 ## Updating Attribution
