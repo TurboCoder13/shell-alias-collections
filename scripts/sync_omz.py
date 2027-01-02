@@ -433,6 +433,22 @@ def sync_plugin(
     return len(aliases)
 
 
+def _resolve_alias_count(
+    col_id: str | None,
+    source: dict[str, Any],
+    repo_root: Path,
+    synced_counts: dict[str, int] | None,
+) -> int | None:
+    """Resolve the alias count for a synced collection from planned counts or disk."""
+    if synced_counts is not None and col_id in synced_counts:
+        return synced_counts[col_id]
+    col_file = repo_root / source["path"]
+    if not col_file.exists():
+        return None
+    col_data = json.loads(col_file.read_text(encoding="utf-8"))
+    return len(col_data.get("aliases", []))
+
+
 def update_manifest(
     synced_plugins: Sequence[str],
     *,
@@ -463,14 +479,7 @@ def update_manifest(
             changed = True
 
         if source.get("type") == "curated" and col_id in synced_plugins:
-            new_count: int | None = None
-            if synced_counts is not None and col_id in synced_counts:
-                new_count = synced_counts[col_id]
-            else:
-                col_file = repo_root / source["path"]
-                if col_file.exists():
-                    col_data = json.loads(col_file.read_text(encoding="utf-8"))
-                    new_count = len(col_data.get("aliases", []))
+            new_count = _resolve_alias_count(col_id, source, repo_root, synced_counts)
             if new_count is not None and collection.get("aliasCount") != new_count:
                 collection["aliasCount"] = new_count
                 changed = True
