@@ -59,7 +59,7 @@ jobs:
         id: cpr
         if: steps.version.outputs.bump_needed == 'true'
         # yamllint disable-line rule:line-length
-        uses: peter-evans/create-pull-request@9f65713476493cc4f5e5936bffc153e912e103d6 # v8
+        uses: peter-evans/create-pull-request@ed93a59139395e0bda6bede05b747788823fdab4 # v8
         with:
           token: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
           commit-message: >-
