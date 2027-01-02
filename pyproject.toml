@@ -9,20 +9,23 @@ dev = ["lintro>=0.189.0", "yamllint>=1.38.0"]
 
 [tool.lintro]
 # Lintro configuration for shell-alias-collections
-# See: https://github.com/TurboCoder13/py-lintro
+# See: https://github.com/lgtm-hq/py-lintro
 
-# Disable Python-specific tools (not needed for this project)
+# Enable Python linting for scripts/ and tests/
 [tool.lintro.tools.black]
-enabled = false
+enabled = true
+paths = ["scripts/", "tests/"]
 
 [tool.lintro.tools.ruff]
-enabled = false
+enabled = true
+paths = ["scripts/", "tests/"]
 
 [tool.lintro.tools.mypy]
 enabled = false
 
 [tool.lintro.tools.bandit]
-enabled = false
+enabled = true
+paths = ["scripts/"]
 
 [tool.lintro.tools.darglint]
 enabled = false

@@ -8,7 +8,13 @@
     "source": "Oh My Zsh",
     "sourceUrl": "https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/git",
     "license": "MIT",
-    "omzCommit": "e076690"
+    "omzCommit": "e076690",
+    "inspirations": [
+      {
+        "name": "Oh My Zsh",
+        "url": "https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/git"
+      }
+    ]
   },
   "aliases": [
     {
@@ -17,7 +23,8 @@
     },
     {
       "name": "ggpur",
-      "value": "git pull --rebase origin $(git_current_branch)"
+      "value": "git pull --rebase origin $(git_current_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "g",
@@ -145,7 +152,8 @@
     },
     {
       "name": "ggsup",
-      "value": "git branch --set-upstream-to=origin/$(git_current_branch)"
+      "value": "git branch --set-upstream-to=origin/$(git_current_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "gbg",
@@ -169,11 +177,13 @@
     },
     {
       "name": "gcd",
-      "value": "git checkout $(git_develop_branch)"
+      "value": "git checkout $(git_develop_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "gcm",
-      "value": "git checkout $(git_main_branch)"
+      "value": "git checkout $(git_main_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "gcp",
@@ -349,7 +359,8 @@
     },
     {
       "name": "glp",
-      "value": "_git_log_prettily"
+      "value": "_git_log_prettily",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "glg",
@@ -389,11 +400,13 @@
     },
     {
       "name": "gmom",
-      "value": "git merge origin/$(git_main_branch)"
+      "value": "git merge origin/$(git_main_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "gmum",
-      "value": "git merge upstream/$(git_main_branch)"
+      "value": "git merge upstream/$(git_main_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "gmtl",
@@ -425,31 +438,38 @@
     },
     {
       "name": "gprom",
-      "value": "git pull --rebase origin $(git_main_branch)"
+      "value": "git pull --rebase origin $(git_main_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "gpromi",
-      "value": "git pull --rebase=interactive origin $(git_main_branch)"
+      "value": "git pull --rebase=interactive origin $(git_main_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "gprum",
-      "value": "git pull --rebase upstream $(git_main_branch)"
+      "value": "git pull --rebase upstream $(git_main_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "gprumi",
-      "value": "git pull --rebase=interactive upstream $(git_main_branch)"
+      "value": "git pull --rebase=interactive upstream $(git_main_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "ggpull",
-      "value": "git pull origin \"$(git_current_branch)\""
+      "value": "git pull origin \"$(git_current_branch)\"",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "gluc",
-      "value": "git pull upstream $(git_current_branch)"
+      "value": "git pull upstream $(git_current_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "glum",
-      "value": "git pull upstream $(git_main_branch)"
+      "value": "git pull upstream $(git_main_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "gp",
@@ -461,7 +481,8 @@
     },
     {
       "name": "gpsup",
-      "value": "git push --set-upstream origin $(git_current_branch)"
+      "value": "git push --set-upstream origin $(git_current_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "gpv",
@@ -477,7 +498,8 @@
     },
     {
       "name": "ggpush",
-      "value": "git push origin \"$(git_current_branch)\""
+      "value": "git push origin \"$(git_current_branch)\"",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "gpu",
@@ -509,19 +531,23 @@
     },
     {
       "name": "grbd",
-      "value": "git rebase $(git_develop_branch)"
+      "value": "git rebase $(git_develop_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "grbm",
-      "value": "git rebase $(git_main_branch)"
+      "value": "git rebase $(git_main_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "grbom",
-      "value": "git rebase origin/$(git_main_branch)"
+      "value": "git rebase origin/$(git_main_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "grbum",
-      "value": "git rebase upstream/$(git_main_branch)"
+      "value": "git rebase upstream/$(git_main_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "grf",
@@ -585,7 +611,8 @@
     },
     {
       "name": "groh",
-      "value": "git reset origin/$(git_current_branch) --hard"
+      "value": "git reset origin/$(git_current_branch) --hard",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "grs",
@@ -689,7 +716,8 @@
     },
     {
       "name": "git-svn-dcommit-push",
-      "value": "git svn dcommit && git push github $(git_main_branch):svntrunk"
+      "value": "git svn dcommit && git push github $(git_main_branch):svntrunk",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "gsr",
@@ -705,11 +733,13 @@
     },
     {
       "name": "gswd",
-      "value": "git switch $(git_develop_branch)"
+      "value": "git switch $(git_develop_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "gswm",
-      "value": "git switch $(git_main_branch)"
+      "value": "git switch $(git_main_branch)",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "gta",

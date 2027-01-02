@@ -8,16 +8,24 @@
     "source": "Oh My Zsh",
     "sourceUrl": "https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/rails",
     "license": "MIT",
-    "omzCommit": "e076690"
+    "omzCommit": "e076690",
+    "inspirations": [
+      {
+        "name": "Oh My Zsh",
+        "url": "https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/rails"
+      }
+    ]
   },
   "aliases": [
     {
       "name": "rails",
-      "value": "_rails_command"
+      "value": "_rails_command",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "rake",
-      "value": "_rake_command"
+      "value": "_rake_command",
+      "requires": ["oh-my-zsh"]
     },
     {
       "name": "devlog",
