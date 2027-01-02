@@ -1,46 +1,51 @@
 # GitHub Actions Workflows
 
-This directory contains the CI/CD workflows for shell-alias-collections.
+## Workflow overview
 
-## Workflow Overview
+| Workflow                          | Trigger                                    | Purpose                                                  |
+| --------------------------------- | ------------------------------------------ | -------------------------------------------------------- |
+| `validate.yml`                    | PR, main push                              | Validate collections and run unit tests                  |
+| `quality-lint.yml`                | PR, main push                              | Check formatting and code quality                        |
+| `validate-action-pinning.yml`     | PR, manual                                 | Check action SHA pins                                    |
+| `semantic-pr-title.yml`           | PR opened, edited, reopened or ready       | Check Conventional Commits titles                        |
+| `pr-auto-assign.yml`              | PR opened                                  | Assign a code owner                                      |
+| `pr-labeler.yml`                  | PR opened, updated or reopened             | Label changed files                                      |
+| `file-breakdown.yml`              | Same-repository PR                         | Update a comment grouping changed files by directory     |
+| `dependency-review.yml`           | PR                                         | Check dependency changes for vulnerabilities             |
+| `security-audit.yml`              | PR, main push, merge queue, weekly, manual | Scan dependencies with OSV-Scanner                       |
+| `codeql.yml`                      | PR, main push, merge queue, weekly, manual | Analyze Python and Actions workflows                     |
+| `scorecards.yml`                  | Weekly, manual                             | Run OpenSSF Scorecard                                    |
+| `all-checks-gate.yml`             | PR, main push, merge queue                 | Check results for the same commit                        |
+| `auto-rerun-on-infra-failure.yml` | Failed validation run                      | Retry failed jobs once for known infrastructure failures |
+| `all-checks-gate-rerun.yml`       | Successful retry                           | Refresh a failed gate on the same commit                 |
+| `release-pr.yml`                  | Main push, manual                          | Prepare a version bump                                   |
+| `release-auto-tag.yml`            | Manifest change on main, manual            | Tag the release                                          |
+| `release-publish.yml`             | Version tag push                           | Publish the collections artifact                         |
 
-| Workflow                | Trigger        | Purpose                    |
-| ----------------------- | -------------- | -------------------------- |
-| `validate.yml`          | PR, push       | JSON syntax and schema     |
-| `pr-auto-assign.yml`    | PR opened      | Assigns CODEOWNER          |
-| `pr-labeler.yml`        | PR opened/sync | Auto-labels by files       |
-| `semantic-pr-title.yml` | PR edited      | Conventional Commits check |
-| `dependency-review.yml` | PR             | Vulnerable deps check      |
-| `validate-action-*.yml` | PR             | SHA-pinned actions check   |
-| `scorecards.yml`        | Weekly         | OpenSSF security scorecard |
+## All-checks gate and retries
 
-## All-checks gate
-
-`all-checks-gate.yml` runs on main pushes, PR lifecycle/title changes and
+`all-checks-gate.yml` runs on main pushes, PR lifecycle and title changes, and
 merge-queue requests. Its dedicated `gate / ✅ All Checks Passed` check waits
 for other workflows, check runs and commit statuses on the same head. It fails
-closed on drafts, empty check sets, API failures and failed/cancelled checks;
-upstream accepts successful, skipped and neutral conclusions.
+closed on drafts, empty check sets, API failures and failed or cancelled checks.
+Successful, skipped and neutral conclusions are accepted.
 
-The caller pins lgtm-ci v0.131.0 and inherits its block-mode egress policy. This
-version includes the harden-runner DNS fix; no audit override or ignored checks
-are added. A merge queue still needs other validation workflows to support
-`merge_group`; the gate will not manufacture validation for an empty queue head.
+The reusable workflows pin lgtm-ci v0.138.1. Both retry handlers use the
+workflow definitions on the default branch and take effect after merge. When
+renaming a workflow, update the corresponding `workflow_run` lists. Keep
+releases, the gate and both handlers out of those lists.
 
 The caller alone does **not** enforce merge protection. Add its exact context to
 a separate required-check ruleset only after merging it and verifying genuine
 main-branch execution, preserving every existing protection.
 
-## Security Features
+## Security and permissions
 
-All workflows use:
-
-- **Strict egress policies** via `step-security/harden-runner`
-- **SHA-pinned actions** for supply chain security
-- **Minimal permissions** following least privilege
-- **Timeout limits** to prevent runaway jobs
-
-See [EGRESS-POLICIES.md](EGRESS-POLICIES.md) for egress policy details.
+The dependency audit uses read-only access. It runs on Mondays at 05:30 UTC as
+well as on code changes, so it can catch newly disclosed vulnerabilities. The
+file breakdown job needs PR write access to update its summary. It skips fork
+PRs. The retry handlers use Actions write access to rerun jobs without checking
+out PR code.
 
 ## PR Workflow
 
