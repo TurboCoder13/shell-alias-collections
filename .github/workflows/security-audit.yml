@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+---
+name: Security - Audit
+
+"on":
+  pull_request:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 5 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  audit:
+    # yamllint disable-line rule:line-length
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-security-audit.yml@b01d84807b4e2fd5ee3bf4306c06ae5e97c79caa # v0.138.1
+    permissions:
+      contents: read
+      packages: read
+    with:
+      upload-comment-artifact: false

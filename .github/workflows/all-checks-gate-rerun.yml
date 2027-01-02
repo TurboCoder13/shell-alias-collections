@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: MIT
+---
+name: All Checks Gate - Refresh After Retry
+
+"on":
+  workflow_run:
+    # Keep these names in sync with PR workflows. Exclude the gate and its handlers.
+    workflows:
+      - CodeQL
+      - PR - Auto Assign
+      - PR - Auto Label
+      - PR - File Breakdown
+      - Quality - Action Pinning Validation
+      - Quality - Lint
+      - Quality - PR Title Validation
+      - Quality - Validate Collections
+      - Security - Audit
+      - Security - Dependency Review
+    types: [completed]
+
+permissions: {}
+
+# The reusable job serializes refreshes per head. Skipped runs must not displace them.
+jobs:
+  refresh:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.run_attempt > 1
+    # yamllint disable-line rule:line-length
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-all-checks-gate-rerun.yml@b01d84807b4e2fd5ee3bf4306c06ae5e97c79caa # v0.138.1
+    permissions:
+      actions: write
+      contents: read
+    with:
+      gate-workflow: all-checks-gate.yml
