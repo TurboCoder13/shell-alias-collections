@@ -32,8 +32,16 @@ REPO_ROOT = Path(__file__).parent.parent
 COLLECTIONS_DIR = REPO_ROOT / "collections" / "omz"
 MANIFEST_PATH = REPO_ROOT / "manifest.json"
 
-# Oh My Zsh base URL
-OMZ_BASE_URL = "https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/plugins"
+# Oh My Zsh raw base URL template (pinned to resolved commit SHA when available)
+OMZ_RAW_BASE_TEMPLATE = "https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/{ref}/plugins"
+
+# Oh My Zsh plugin helper functions that fail outside Oh My Zsh
+OMZ_HELPER_PATTERN = re.compile(
+    r"(?:^|[^A-Za-z0-9_])"
+    r"(git_current_branch|git_main_branch|git_develop_branch"
+    r"|_git_log_prettily|_rails_command|_rake_command)"
+    r"(?:$|[^A-Za-z0-9_])",
+)
 
 # Regex patterns for parsing aliases
 ALIAS_PATTERN = re.compile(
@@ -57,12 +65,20 @@ COMMENT_PATTERN = re.compile(r"^\s*#\s*(.+)$")
 
 @dataclass
 class ParsedAlias:
-    """A parsed alias with optional description."""
+    """A parsed alias with optional description and runtime requirements."""
 
     name: str
     value: str
     description: str | None = None
     is_global: bool = False
+    requires: list[str] | None = None
+
+
+def detect_omz_requirements(value: str) -> list[str]:
+    """Detect whether an alias value calls Oh My Zsh plugin helper functions."""
+    if OMZ_HELPER_PATTERN.search(value):
+        return ["oh-my-zsh"]
+    return []
 
 
 @dataclass
@@ -287,6 +303,7 @@ def parse_aliases(content: str) -> list[ParsedAlias]:
 
             # Clean up the value (unescape quotes)
             value = value.replace("\\'", "'").replace('\\"', '"')
+            requires = detect_omz_requirements(value)
 
             aliases.append(
                 ParsedAlias(
@@ -294,6 +311,7 @@ def parse_aliases(content: str) -> list[ParsedAlias]:
                     value=value,
                     description=pending_comment,
                     is_global=is_global,
+                    requires=requires or None,
                 )
             )
             pending_comment = None
@@ -305,9 +323,11 @@ def parse_aliases(content: str) -> list[ParsedAlias]:
     return aliases
 
 
-def fetch_omz_plugin(plugin_id: str) -> list[ParsedAlias]:
-    """Fetch and parse aliases from an Oh My Zsh plugin."""
-    url = f"{OMZ_BASE_URL}/{plugin_id}/{plugin_id}.plugin.zsh"
+def fetch_omz_plugin(plugin_id: str, *, ref: str | None = None) -> list[ParsedAlias]:
+    """Fetch and parse aliases from an Oh My Zsh plugin at the given git ref."""
+    target_ref = ref or "master"
+    base_url = OMZ_RAW_BASE_TEMPLATE.format(ref=target_ref)
+    url = f"{base_url}/{plugin_id}/{plugin_id}.plugin.zsh"
     try:
         content = fetch_url(url)
         return parse_aliases(content)
@@ -337,6 +357,7 @@ def create_curated_json(
             "sourceUrl": source_url,
             "license": "MIT",
             "omzCommit": omz_commit,
+            "inspirations": [{"name": "Oh My Zsh", "url": source_url}],
         },
         "aliases": [
             {
@@ -344,6 +365,7 @@ def create_curated_json(
                 "value": a.value,
                 **({"description": a.description} if a.description else {}),
                 **({"global": True} if a.is_global else {}),
+                **({"requires": a.requires} if a.requires else {}),
             }
             for a in aliases
         ],
@@ -386,7 +408,7 @@ def sync_plugin(
     """Sync a single OMZ plugin to a curated JSON file."""
     print(f"\nSyncing: {plugin.name} ({plugin.plugin_id})")
 
-    aliases = fetch_omz_plugin(plugin.plugin_id)
+    aliases = fetch_omz_plugin(plugin.plugin_id, ref=omz_commit)
     if not aliases:
         print(f"  No aliases found for {plugin.plugin_id}")
         return False
@@ -411,50 +433,63 @@ def sync_plugin(
     return True
 
 
-def update_manifest(synced_plugins: Sequence[str], *, dry_run: bool = False) -> None:
-    """Update manifest.json to use curated sources for synced plugins."""
+def update_manifest(
+    synced_plugins: Sequence[str],
+    *,
+    dry_run: bool = False,
+    manifest_path: Path = MANIFEST_PATH,
+    repo_root: Path = REPO_ROOT,
+) -> int:
+    """Update manifest.json sources and aliasCount for synced plugins."""
     print("\nUpdating manifest.json...")
 
-    with open(MANIFEST_PATH, encoding="utf-8") as f:
+    with open(manifest_path, encoding="utf-8") as f:
         manifest = json.load(f)
 
     updated_count = 0
     for collection in manifest["collections"]:
         source = collection.get("source", {})
-        plugin_id = source.get("pluginId")
+        col_id = collection.get("id")
+        plugin_id = source.get("pluginId") or col_id
+        changed = False
 
         if source.get("type") == "omz-plugin" and plugin_id in synced_plugins:
-            # Convert to curated source
             collection["source"] = {
                 "type": "curated",
                 "path": f"collections/omz/{plugin_id}.json",
             }
+            source = collection["source"]
+            changed = True
+
+        if source.get("type") == "curated" and col_id in synced_plugins:
+            col_file = repo_root / source["path"]
+            if col_file.exists():
+                col_data = json.loads(col_file.read_text(encoding="utf-8"))
+                new_count = len(col_data.get("aliases", []))
+                if collection.get("aliasCount") != new_count:
+                    collection["aliasCount"] = new_count
+                    changed = True
+
+        if changed:
             updated_count += 1
-            print(f"  Updated: {collection['id']} -> curated")
+            print(f"  Updated: {collection['id']} (aliasCount={collection.get('aliasCount')})")
 
     if dry_run:
         print(f"  [DRY RUN] Would update {updated_count} collections in manifest.json")
-        return
+        return updated_count
 
     if updated_count == 0:
         print("  No collections were modified, skipping manifest update")
-        return
+        return 0
 
-    # Update version to indicate the change
-    # Bump patch version
-    version_parts = manifest["version"].split(".")
-    try:
-        version_parts[-1] = str(int(version_parts[-1]) + 1)
-        manifest["version"] = ".".join(version_parts)
-    except (ValueError, IndexError):
-        print(f"  Warning: Could not bump version '{manifest['version']}', skipping")
     manifest["lastUpdated"] = datetime.now(tz=timezone.utc).strftime("%Y-%m-%d")
 
-    with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
+    with open(manifest_path, "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2)
         f.write("\n")
 
-    print(f"  Updated manifest version to {manifest['version']}")
+    print(f"  Updated {updated_count} collection(s) in manifest.json")
+    return updated_count
 
 
 def main() -> None:
