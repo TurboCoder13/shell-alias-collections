@@ -43,6 +43,7 @@ Then add an entry to `manifest.json`:
   "description": "Brief description",
   "category": "Development|DevOps|System|Utilities|Community",
   "tags": ["relevant", "tags"],
+  "aliasCount": 10,
   "source": {
     "type": "curated",
     "path": "collections/curated/your-collection-id.json"
@@ -66,6 +67,7 @@ If you'd like an Oh My Zsh plugin included in the manifest:
   "description": "What these aliases do",
   "category": "Appropriate Category",
   "tags": ["relevant", "tags"],
+  "aliasCount": 20,
   "source": {
     "type": "omz-plugin",
     "pluginId": "plugin-id"
@@ -88,6 +90,7 @@ For external GitHub repositories or other sources:
   "description": "Description",
   "category": "Category",
   "tags": ["tags"],
+  "aliasCount": 15,
   "source": {
     "type": "external",
     "url": "https://raw.githubusercontent.com/user/repo/branch/file.sh",

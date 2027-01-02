@@ -404,14 +404,14 @@ def sync_plugin(
     *,
     dry_run: bool = False,
     omz_commit: str | None = None,
-) -> bool:
-    """Sync a single OMZ plugin to a curated JSON file."""
+) -> int | None:
+    """Sync a single OMZ plugin to a curated JSON file and return its alias count."""
     print(f"\nSyncing: {plugin.name} ({plugin.plugin_id})")
 
     aliases = fetch_omz_plugin(plugin.plugin_id, ref=omz_commit)
     if not aliases:
         print(f"  No aliases found for {plugin.plugin_id}")
-        return False
+        return None
 
     print(f"  Found {len(aliases)} aliases")
 
@@ -419,7 +419,7 @@ def sync_plugin(
 
     if dry_run:
         print(f"  [DRY RUN] Would write to collections/omz/{plugin.plugin_id}.json")
-        return True
+        return len(aliases)
 
     # Ensure output directory exists
     COLLECTIONS_DIR.mkdir(parents=True, exist_ok=True)
@@ -430,7 +430,7 @@ def sync_plugin(
         f.write("\n")
 
     print(f"  Wrote: {output_path.relative_to(REPO_ROOT)}")
-    return True
+    return len(aliases)
 
 
 def update_manifest(
@@ -439,6 +439,7 @@ def update_manifest(
     dry_run: bool = False,
     manifest_path: Path = MANIFEST_PATH,
     repo_root: Path = REPO_ROOT,
+    synced_counts: dict[str, int] | None = None,
 ) -> int:
     """Update manifest.json sources and aliasCount for synced plugins."""
     print("\nUpdating manifest.json...")
@@ -462,13 +463,17 @@ def update_manifest(
             changed = True
 
         if source.get("type") == "curated" and col_id in synced_plugins:
-            col_file = repo_root / source["path"]
-            if col_file.exists():
-                col_data = json.loads(col_file.read_text(encoding="utf-8"))
-                new_count = len(col_data.get("aliases", []))
-                if collection.get("aliasCount") != new_count:
-                    collection["aliasCount"] = new_count
-                    changed = True
+            new_count: int | None = None
+            if synced_counts is not None and col_id in synced_counts:
+                new_count = synced_counts[col_id]
+            else:
+                col_file = repo_root / source["path"]
+                if col_file.exists():
+                    col_data = json.loads(col_file.read_text(encoding="utf-8"))
+                    new_count = len(col_data.get("aliases", []))
+            if new_count is not None and collection.get("aliasCount") != new_count:
+                collection["aliasCount"] = new_count
+                changed = True
 
         if changed:
             updated_count += 1
@@ -537,13 +542,16 @@ def main() -> None:
 
     # Sync plugins
     synced: list[str] = []
+    synced_counts: dict[str, int] = {}
     for plugin in plugins_to_sync:
-        if sync_plugin(plugin, dry_run=args.dry_run, omz_commit=omz_commit):
+        alias_count = sync_plugin(plugin, dry_run=args.dry_run, omz_commit=omz_commit)
+        if alias_count is not None:
             synced.append(plugin.plugin_id)
+            synced_counts[plugin.plugin_id] = alias_count
 
     # Update manifest
     if synced and not args.no_manifest:
-        update_manifest(synced, dry_run=args.dry_run)
+        update_manifest(synced, dry_run=args.dry_run, synced_counts=synced_counts)
 
     print("\n" + "=" * 60)
     print(f"Synced {len(synced)} of {len(plugins_to_sync)} plugins")

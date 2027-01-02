@@ -52,7 +52,10 @@ const manifestByPath = new Map();
 console.log('Checking manifest collection files exist...');
 for (const col of manifest.collections) {
   if (col.source.type === 'curated') {
-    const relPath = col.source.path;
+    const relPath = path.posix.normalize(col.source.path);
+    if (manifestByPath.has(relPath)) {
+      throw new Error('Duplicate collection source.path in manifest: ' + relPath);
+    }
     const filePath = path.join(root, relPath);
     if (!fs.existsSync(filePath)) {
       throw new Error('Collection file not found: ' + relPath);
